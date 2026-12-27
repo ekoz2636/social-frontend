@@ -54,14 +54,20 @@
   margin-bottom: 5px;
 }
 
-.auth__form-group .day-of-birth {
+/* the selects take the same width as the other fields */
+.auth__form-group .form-date {
+  display: flex;
+  justify-content: space-between;
+}
+
+.auth__form-group .form-select.day-of-birth {
   width: 66px;
 }
 
-.auth__form-group .month-of-birth {
+.auth__form-group .form-select.month-of-birth {
   width: 108px;
 }
 
-.auth__form-group .year-of-birth {
+.auth__form-group .form-select.year-of-birth {
   width: 68px;
 }

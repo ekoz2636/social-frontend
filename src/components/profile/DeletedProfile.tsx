@@ -4,7 +4,6 @@ import { restoreProfile } from '@/api/profile';
 import type { User } from '@/api/types';
 import { PageTitle } from '@/components/PageTitle';
 import { showInfo } from '@/components/toasts';
-import '@/components/LinkButton.css';
 import '@/components/profile/DeletedProfile.css';
 
 function RestoreButton() {
@@ -18,27 +17,23 @@ function RestoreButton() {
   });
 
   return (
-    <div className="button">
-      <button
-        type="button"
-        className="button__wrapper"
-        disabled={isPending}
-        onClick={() => mutate()}
-      >
-        <span className="button__label">Restore account</span>
-      </button>
-    </div>
+    <button
+      type="button"
+      className="profile-deleted__restore"
+      disabled={isPending}
+      onClick={() => mutate()}
+    >
+      Restore account
+    </button>
   );
 }
 
 export function DeletedProfile({ user, isOwn }: { user: User; isOwn: boolean }) {
   return (
-    <div className="profile_deleted">
+    <div className="profile-deleted">
       <PageTitle title="(Deleted account)" />
-      <div className="profile-main__avatar">
-        <img src={user.avatar} alt="Deleted user" />
-      </div>
-      <div className="profile-main__common-info">
+      <img className="profile-deleted__avatar" src={user.avatar} alt="Deleted user" />
+      <div>
         <p>{isOwn ? 'The page was deleted. You can restore it:' : 'The page was deleted.'}</p>
         {isOwn && <RestoreButton />}
       </div>

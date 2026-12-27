@@ -1,15 +1,37 @@
-@import './ProfileCard.css';
-
-.profile_deleted {
-  max-width: 480px;
+.profile-deleted {
+  width: 480px;
+  max-width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: auto;
+  /* the middle of the page, not of the content beside the menu */
+  margin-left: calc(50% - 240px - 170px / 2);
+}
+
+.profile-deleted__avatar {
+  display: block;
+  width: 200px;
+  height: 200px;
+}
+
+.profile-deleted__restore {
+  background: none;
+  border: none;
+  color: var(--link-blue);
+  font-size: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 1000px) {
+  .profile-deleted {
+    margin-left: calc(50% - 240px - 133px / 2);
+  }
 }
 
 @media (max-width: 768px) {
-  .profile_deleted {
+  .profile-deleted {
+    width: 100%;
+    margin-left: 0;
     flex-direction: column;
   }
 }
