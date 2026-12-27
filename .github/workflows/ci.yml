@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26.15'
+          cache: npm
+      - run: npm ci
+      # the steps of "npm run check", separate so that one failure does not hide the others
+      - run: npm run api:check
+      - run: npm run typecheck
+        if: ${{ !cancelled() }}
+      - run: npm run lint
+        if: ${{ !cancelled() }}
+      - run: npm run lint:probe
+        if: ${{ !cancelled() }}
+      - run: npm run format:check
+        if: ${{ !cancelled() }}
+      - run: npm run test
+        if: ${{ !cancelled() }}
+      - run: npm run build
+        if: ${{ !cancelled() }}
