@@ -1,0 +1,20 @@
+:root {
+  --button-blue: #5181b8;
+  --bg-main-gray: #edeef0;
+  --main-font-black: #656565;
+  --second-font-black: #76777f;
+  --main-font-blue: #2a5885;
+  --button-second-blue: #e5ebf1;
+  --second-font-blue: #55677d;
+  --link-blue: #285473;
+  --bg-blue-light: #e1e5eb;
+  --border-gray: #d6d6d6;
+  --border-second-gray: #dfe2e8;
+
+  --header-height: 48px;
+  --content-width: 1000px;
+  --content-inner-width: 830px;
+  --content-padding-top: 11px;
+}
+
+/* breakpoints, media queries cannot use variables: desktop 1000px, tablet 768px */

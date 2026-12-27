@@ -1,0 +1,31 @@
+.messages {
+  position: fixed;
+  top: calc(var(--header-height) + var(--content-padding-top));
+  right: 10px;
+  width: 300px;
+  z-index: 90;
+}
+
+.messages__info,
+.messages__notice,
+.messages__errors {
+  border-radius: 2px;
+  padding: 10px 5px;
+  margin-bottom: 5px;
+  box-shadow: 0 0 4px 4px #dbd6d6;
+}
+
+.messages__info {
+  background-color: #effaed;
+  border: 1px solid #afd4a9;
+}
+
+.messages__notice {
+  background-color: #f9f6e7;
+  border: 1px solid #ddca72;
+}
+
+.messages__errors {
+  border: 1px solid #f2ab99;
+  background-color: #ffefe9;
+}

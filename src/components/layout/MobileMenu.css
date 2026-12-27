@@ -1,0 +1,38 @@
+.mobile-menu__toggle {
+  display: block;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.mobile-menu__icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: #ffffff;
+}
+
+.mobile-menu__panel {
+  position: absolute;
+  top: var(--header-height);
+  left: 0;
+  width: 100%;
+  background-color: #ffffff;
+}
+
+.mobile-menu__item {
+  font-size: 16px;
+  border-top: 1px solid var(--border-second-gray);
+}
+
+.mobile-menu__item a {
+  display: block;
+  font-weight: 600;
+  padding: 10px 0 10px 15px;
+}
+
+@media (min-width: 769px) {
+  .mobile-menu {
+    display: none;
+  }
+}

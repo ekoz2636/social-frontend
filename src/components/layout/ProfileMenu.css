@@ -1,0 +1,61 @@
+.profile-menu {
+  width: 170px;
+  flex-shrink: 0;
+}
+
+.profile-menu ul {
+  position: fixed;
+  width: inherit;
+}
+
+.menu-list__item a {
+  display: block;
+  padding: 2px 0;
+}
+
+.menu-list__item a:hover {
+  background-color: var(--bg-blue-light);
+}
+
+.menu-list__item_more {
+  border-top: 1px solid var(--border-second-gray);
+  margin-top: 5px;
+  padding-top: 5px;
+}
+
+.menu-list__item-wrapper {
+  display: flex;
+  align-items: center;
+  height: 25px;
+}
+
+.menu-list__icon {
+  width: 35px;
+  height: 25px;
+}
+
+.menu-list__icon_home {
+  background: url('../../assets/images/profile_icons.svg') no-repeat 5px 4px;
+}
+
+.menu-list__icon_messages {
+  background: url('../../assets/images/profile_icons.svg') no-repeat 5px -23px;
+}
+
+.menu-list__icon_settings {
+  background: url('../../assets/images/common_icons.png') no-repeat 7px -57px;
+  height: 21px;
+  margin-top: 2px;
+}
+
+@media (max-width: 1000px) {
+  .profile-menu {
+    width: 133px;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-menu {
+    display: none;
+  }
+}

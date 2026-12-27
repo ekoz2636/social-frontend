@@ -1,0 +1,56 @@
+import { screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { expect, test } from 'vitest';
+import { fail, makeUser, mockApi, ok, renderApp } from '@/test/app';
+
+test('opens and closes the profile popup', async () => {
+  mockApi({ 'GET /me': ok(makeUser()) });
+  const { location } = renderApp('/profile');
+  const toggle = await screen.findByRole('button', { name: 'Anna' });
+
+  await userEvent.click(toggle);
+  await userEvent.click(screen.getByRole('heading'));
+  expect(screen.queryByRole('link', { name: 'Edit profile' })).toBeNull();
+
+  await userEvent.click(toggle);
+  await userEvent.click(screen.getByRole('link', { name: 'Edit profile' }));
+  expect(location()).toBe('/profile/edit');
+  expect(screen.queryByRole('link', { name: 'Edit profile' })).toBeNull();
+});
+
+test('navigates from the mobile menu and closes it', async () => {
+  mockApi({ 'GET /me': ok(makeUser()) });
+  const { location } = renderApp('/profile');
+  const menu = await screen.findByRole('navigation', { name: 'Mobile menu' });
+
+  await userEvent.click(within(menu).getByRole('button', { name: 'Open menu' }));
+  await userEvent.click(within(menu).getByRole('link', { name: 'Messages' }));
+
+  expect(location()).toBe('/dialogs');
+  expect(within(menu).queryByRole('link')).toBeNull();
+});
+
+test('shows a guest the header without menus', async () => {
+  mockApi({ 'GET /me': fail(401) });
+  renderApp('/login');
+
+  await screen.findByRole('heading', { name: 'Sign in' });
+
+  expect(screen.getByRole('img', { name: 'Logo' })).toBeDefined();
+  expect(screen.queryByRole('navigation')).toBeNull();
+});
+
+test.each([
+  ['/dialogs', 'Your messages | VK'],
+  ['/profile', 'Anna Sender | VK'],
+  ['/about', 'VK'],
+  ['/unknown', 'Page not found | VK'],
+  ['/profile/abc', 'Page not found | VK'],
+  ['/dialogs/12x', 'Page not found | VK'],
+])('sets the title of %s', async (path, title) => {
+  mockApi({ 'GET /me': ok(makeUser()) });
+
+  renderApp(path);
+
+  await waitFor(() => expect(document.title).toBe(title));
+});

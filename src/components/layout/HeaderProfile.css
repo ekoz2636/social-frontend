@@ -1,0 +1,83 @@
+.header__profile {
+  position: relative;
+  height: 100%;
+}
+
+.header__profile:hover,
+.header__profile:active {
+  background: #3d6898;
+}
+
+.header__profile:active .arrow {
+  opacity: 1;
+}
+
+.header__profile-toggle {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.header__profile-toggle img {
+  width: 28px;
+  height: 28px;
+  padding: 0 5px;
+  border-radius: 50%;
+}
+
+.header__profile-toggle .arrow {
+  width: 8px;
+  height: 4px;
+  opacity: 0.45;
+}
+
+.header__profile-label {
+  font-weight: 600;
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.header__profile-popup {
+  position: absolute;
+  top: 54px;
+  right: 0;
+  width: 160px;
+  background: #ffffff;
+  border: 1px solid #c5d0db;
+  padding: 4px 0;
+}
+
+.header__profile-popup a,
+.header__profile-popup button {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 30px;
+  color: var(--main-font-blue);
+  padding: 0 15px;
+  line-height: 2;
+  font-size: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.header__profile-popup a:hover,
+.header__profile-popup button:hover {
+  background: #e4eaf0;
+}
+
+.header__profile-popup .border {
+  margin: 4px 13px;
+}
+
+@media (max-width: 768px) {
+  .header__profile-label,
+  .header__profile-popup {
+    font-size: 16px;
+  }
+}

@@ -1,4 +1,12 @@
 import { cleanup } from '@testing-library/react';
-import { afterEach } from 'vitest';
+import { afterEach, vi } from 'vitest';
+import { answer } from '@/components/confirm';
+import { toastStore } from '@/components/toasts';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  answer(false);
+  toastStore.update(() => []);
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});

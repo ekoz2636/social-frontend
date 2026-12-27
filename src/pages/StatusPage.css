@@ -1,0 +1,19 @@
+.status-page {
+  padding-top: 40px;
+  text-align: center;
+  color: var(--main-font-black);
+}
+
+.status-page h1 {
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.status-page button {
+  margin-top: 15px;
+  padding: 5px 20px;
+  background-color: var(--bg-blue-light);
+  border: none;
+  color: var(--link-blue);
+  cursor: pointer;
+}
