@@ -1,0 +1,16 @@
+.dialog__messages-list,
+.messages-empty {
+  background-color: #ffffff;
+  /* places of the fixed header and of the input for a new message */
+  padding-top: calc(var(--header-height) + 1px);
+  padding-bottom: 49px;
+  /* the position is kept by useKeepScroll, the browser must not correct it once more */
+  overflow-anchor: none;
+}
+
+.messages-empty {
+  padding-top: calc(var(--header-height) + 40px);
+  padding-bottom: 90px;
+  text-align: center;
+  color: var(--second-font-black);
+}

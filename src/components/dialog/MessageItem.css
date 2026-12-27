@@ -1,0 +1,72 @@
+.message {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  cursor: pointer;
+  padding: 6px 20px 4px 40px;
+}
+
+.message.active {
+  background-color: #edf0f5;
+}
+
+.message__check-flag {
+  position: absolute;
+  top: 9px;
+  left: 11px;
+  width: 17px;
+  height: 17px;
+  appearance: none;
+  background: url('../../assets/images/msg_check.png') no-repeat;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.message:hover .message__check-flag,
+.message__check-flag:focus-visible {
+  opacity: 0.7;
+}
+
+.message.active .message__check-flag {
+  opacity: 1;
+}
+
+.message__avatar {
+  flex-shrink: 0;
+  width: 46px;
+}
+
+.message__avatar img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.message__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.message__text {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.message__time {
+  flex-shrink: 0;
+  width: 70px;
+  text-align: right;
+  color: #6f7985;
+}
+
+@media (max-width: 768px) {
+  .message {
+    padding-left: 32px;
+    padding-right: 5px;
+  }
+
+  .message__time {
+    width: 50px;
+  }
+}

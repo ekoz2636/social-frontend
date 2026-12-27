@@ -4,12 +4,12 @@ import { expect, test } from 'vitest';
 import { fail, makeUser, mockApi, ok, renderApp } from '@/test/app';
 
 test('opens and closes the profile popup', async () => {
-  mockApi({ 'GET /me': ok(makeUser()) });
+  mockApi({ 'GET /me': ok(makeUser()), 'GET /dialogs/chunk': ok([]) });
   const { location } = renderApp('/dialogs');
   const toggle = await screen.findByRole('button', { name: 'Anna' });
 
   await userEvent.click(toggle);
-  await userEvent.click(screen.getByRole('heading'));
+  await userEvent.click(screen.getByRole('main'));
   expect(screen.queryByRole('link', { name: 'Edit profile' })).toBeNull();
 
   await userEvent.click(toggle);
@@ -19,7 +19,7 @@ test('opens and closes the profile popup', async () => {
 });
 
 test('navigates from the mobile menu and closes it', async () => {
-  mockApi({ 'GET /me': ok(makeUser()) });
+  mockApi({ 'GET /me': ok(makeUser()), 'GET /dialogs/chunk': ok([]) });
   const { location } = renderApp('/profile');
   const menu = await screen.findByRole('navigation', { name: 'Mobile menu' });
 
@@ -50,7 +50,7 @@ test.each([
   ['/profile/abc', 'Page not found | VK'],
   ['/dialogs/12x', 'Page not found | VK'],
 ])('sets the title of %s', async (path, title) => {
-  mockApi({ 'GET /me': ok(makeUser()) });
+  mockApi({ 'GET /me': ok(makeUser()), 'GET /dialogs/chunk': ok([]) });
 
   renderApp(path);
 

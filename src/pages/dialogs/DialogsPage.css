@@ -1,0 +1,11 @@
+.dialogs-list,
+.dialogs-empty {
+  margin-bottom: 11px;
+  background-color: #ffffff;
+}
+
+.dialogs-empty {
+  padding: 40px;
+  text-align: center;
+  color: var(--second-font-black);
+}

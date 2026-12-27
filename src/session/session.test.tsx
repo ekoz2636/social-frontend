@@ -29,7 +29,7 @@ test.each([
   ['/', '/profile'],
   ['/login?next=%2Fdialogs', '/dialogs'],
 ])('sends an authorized user from %s to %s', async (path, expected) => {
-  mockApi({ 'GET /me': ok(makeUser()) });
+  mockApi({ 'GET /me': ok(makeUser()), 'GET /dialogs/chunk': ok([]) });
 
   const { location } = renderApp(path);
 
@@ -55,15 +55,12 @@ test.each([
 });
 
 test('opens the login page when the session has ended', async () => {
-  mockApi({ 'GET /me': ok(makeUser()) });
+  mockApi({ 'GET /me': ok(makeUser()), 'GET /dialogs/chunk': ok([]) });
   const { location, queryClient } = renderApp('/dialogs');
-  await screen.findByRole('heading', { name: 'Your messages' });
+  await screen.findByText('You have no dialogs yet.');
   mockApi({ 'GET /dialogs/chunk': fail(401) });
 
-  const { api } = await import('@/api/client');
-  await queryClient
-    .fetchQuery({ queryKey: keys.dialogs, queryFn: () => api.GET('/dialogs/chunk') })
-    .catch(() => null);
+  await queryClient.invalidateQueries({ queryKey: keys.dialogs });
 
   await waitFor(() => expect(location()).toBe('/login?next=%2Fdialogs'));
 });
@@ -72,16 +69,17 @@ test('offers to try again if the server is not available', async () => {
   mockApi({ 'GET /me': fail(400, { message: 'Broken' }) });
   renderApp('/dialogs');
   await screen.findByText('Broken');
-  mockApi({ 'GET /me': ok(makeUser()) });
+  mockApi({ 'GET /me': ok(makeUser()), 'GET /dialogs/chunk': ok([]) });
 
   await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
 
-  await screen.findByRole('heading', { name: 'Your messages' });
+  await screen.findByText('You have no dialogs yet.');
 });
 
 test('logs out from the header', async () => {
   const fetchMock = mockApi({
     'GET /me': ok(makeUser()),
+    'GET /dialogs/chunk': ok([]),
     'POST /auth/logout': () => new Response(null, { status: 204 }),
   });
   renderApp('/dialogs');

@@ -1,0 +1,9 @@
+.secondary-button {
+  background-color: var(--button-second-blue);
+  cursor: pointer;
+  border: none;
+  border-radius: 2px;
+  width: 80px;
+  padding: 5px 0;
+  color: var(--second-font-blue);
+}

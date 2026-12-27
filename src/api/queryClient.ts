@@ -23,7 +23,15 @@ export function createQueryClient(): QueryClient {
   }
 
   const queryClient = new QueryClient({
-    queryCache: new QueryCache({ onError: syncSession }),
+    queryCache: new QueryCache({
+      onError: (error, query) => {
+        syncSession(error);
+        // without data the page shows the error itself
+        if (query.state.data !== undefined) {
+          showError(error);
+        }
+      },
+    }),
     mutationCache: new MutationCache({
       onError: (error) => {
         syncSession(error);
