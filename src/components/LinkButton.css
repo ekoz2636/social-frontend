@@ -7,6 +7,10 @@
   width: 100%;
   padding: 5px 0;
   background-color: var(--bg-blue-light);
+  border: none;
+  color: var(--link-blue);
+  font-size: inherit;
+  cursor: pointer;
 }
 
 @media (max-width: 768px) {

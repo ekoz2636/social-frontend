@@ -19,7 +19,7 @@ test.each([
 
   const { location } = renderApp(path);
 
-  await screen.findByRole('heading', { name: 'Sign in' });
+  await screen.findByRole('button', { name: 'Sign in' });
   expect(location()).toBe(expected);
 });
 
@@ -41,7 +41,7 @@ test('keeps a deleted user on the profile page', async () => {
 
   const { location } = renderApp('/dialogs');
 
-  await screen.findByRole('heading', { name: 'Profile 7' });
+  await screen.findByRole('button', { name: 'Restore account' });
   expect(location()).toBe('/profile');
 });
 

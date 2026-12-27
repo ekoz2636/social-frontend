@@ -5,7 +5,7 @@ import { fail, makeUser, mockApi, ok, renderApp } from '@/test/app';
 
 test('opens and closes the profile popup', async () => {
   mockApi({ 'GET /me': ok(makeUser()) });
-  const { location } = renderApp('/profile');
+  const { location } = renderApp('/dialogs');
   const toggle = await screen.findByRole('button', { name: 'Anna' });
 
   await userEvent.click(toggle);
@@ -34,7 +34,7 @@ test('shows a guest the header without menus', async () => {
   mockApi({ 'GET /me': fail(401) });
   renderApp('/login');
 
-  await screen.findByRole('heading', { name: 'Sign in' });
+  await screen.findByRole('button', { name: 'Sign in' });
 
   expect(screen.getByRole('img', { name: 'Logo' })).toBeDefined();
   expect(screen.queryByRole('navigation')).toBeNull();
@@ -43,6 +43,8 @@ test('shows a guest the header without menus', async () => {
 test.each([
   ['/dialogs', 'Your messages | VK'],
   ['/profile', 'Anna Sender | VK'],
+  ['/profile/edit', 'Edit account | VK'],
+  ['/profile/settings', 'Settings | VK'],
   ['/about', 'VK'],
   ['/unknown', 'Page not found | VK'],
   ['/profile/abc', 'Page not found | VK'],

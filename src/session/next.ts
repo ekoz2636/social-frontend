@@ -1,5 +1,6 @@
 export const PROFILE_PATH = '/profile';
 export const LOGIN_PATH = '/login';
+export const REGISTER_PATH = '/register';
 
 /** Address of the login page that returns the user to the given address. */
 export function loginPath(next: string): string {

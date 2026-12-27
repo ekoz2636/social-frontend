@@ -27,8 +27,14 @@ export const routes: RouteObject[] = [
           {
             element: <GuestOnly />,
             children: [
-              { path: '/login', element: <AuthPage /> },
-              { path: '/register', element: <AuthPage /> },
+              {
+                element: <AuthPage />,
+                // the page chooses the form itself, so it is not created anew when the tab changes
+                children: [
+                  { path: '/login', element: null },
+                  { path: '/register', element: null },
+                ],
+              },
             ],
           },
           {

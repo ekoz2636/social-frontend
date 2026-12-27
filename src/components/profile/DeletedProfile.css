@@ -1,0 +1,15 @@
+@import './ProfileCard.css';
+
+.profile_deleted {
+  max-width: 480px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: auto;
+}
+
+@media (max-width: 768px) {
+  .profile_deleted {
+    flex-direction: column;
+  }
+}

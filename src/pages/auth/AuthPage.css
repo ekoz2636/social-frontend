@@ -1,0 +1,67 @@
+.auth {
+  width: 370px;
+  max-width: 100%;
+  margin: 25px auto 0;
+  background-color: #ffffff;
+  border-radius: 2px;
+  box-shadow:
+    0 1px 0 0 #d7d8db,
+    0 0 0 1px #e3e4e8;
+}
+
+.auth__headers {
+  width: 180px;
+  margin: auto;
+  padding: 15px 0;
+  display: flex;
+  justify-content: space-around;
+}
+
+.auth__header-title {
+  color: var(--main-font-black);
+}
+
+.auth__header-title.active {
+  color: #000000;
+}
+
+.auth__form {
+  width: 250px;
+  margin: auto;
+  padding-bottom: 1px;
+}
+
+.auth__form-field,
+.auth__form-group {
+  margin-bottom: 17px;
+  text-align: center;
+}
+
+.auth__form-field_left {
+  text-align: left;
+}
+
+.auth__form-field .form-input {
+  width: 232px;
+}
+
+.auth__form-group {
+  border: none;
+}
+
+.auth__form-group legend {
+  color: var(--main-font-black);
+  margin-bottom: 5px;
+}
+
+.auth__form-group .day-of-birth {
+  width: 66px;
+}
+
+.auth__form-group .month-of-birth {
+  width: 108px;
+}
+
+.auth__form-group .year-of-birth {
+  width: 68px;
+}
