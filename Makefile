@@ -1,5 +1,6 @@
 SHELL = /bin/sh
 RUN = docker compose run --rm --no-deps node
+BACKEND_DIR ?= ../social
 
 install:
 	@$(RUN) npm ci
@@ -19,4 +20,12 @@ test:
 build:
 	@$(RUN) npm run build
 
-.PHONY: install dev check format test build
+api-sync:
+	@cp $(BACKEND_DIR)/docs/openapi.json openapi/api.json
+	@$(RUN) npm run api:generate
+
+api-check:
+	@cmp $(BACKEND_DIR)/docs/openapi.json openapi/api.json
+	@$(RUN) npm run api:check
+
+.PHONY: install dev check format test build api-sync api-check
