@@ -1,0 +1,17 @@
+# services are started on demand, see Makefile; the backend must be running: its network is used
+services:
+  node:
+    image: node:26.15-trixie-slim
+    user: node
+    working_dir: /app
+    volumes:
+      - .:/app
+    environment:
+      npm_config_update_notifier: 'false'
+    networks:
+      - backend
+
+networks:
+  backend:
+    name: social_local
+    external: true

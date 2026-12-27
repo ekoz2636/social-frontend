@@ -1,0 +1,13 @@
+{
+  "name": "@social-frontend/openapi",
+  "private": true,
+  "description": "openapi-typescript needs the compiler API of TypeScript 5, the project itself is built with TypeScript 7",
+  "scripts": {
+    "generate": "openapi-typescript ../../openapi/api.json -o ../../src/api/schema.d.ts",
+    "check": "openapi-typescript ../../openapi/api.json -o ../../src/api/schema.d.ts --check"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0",
+    "typescript": "5.9.3"
+  }
+}
