@@ -6,7 +6,7 @@ Node.js is not needed on the host, all commands run in a container.
 
 - `make install`: install the packages
 - `make dev`: development server with hot reload at http://social.local:5173
-- `make build`: build into `dist/`, nginx of the backend serves it at https://social.local:8444
+- `make build`: build into `dist/`, nginx of the backend serves it at https://social.local
 - `make check`: types, linter, formatting and tests
 - `make format`: fix the formatting
 - `make e2e`: Playwright scenarios against the build in `dist/`; run `make e2e-up` in the backend first. They use their own database. The report with traces of failures is in `playwright-report/`
