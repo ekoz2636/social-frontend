@@ -11,6 +11,19 @@ services:
     networks:
       - backend
 
+  playwright:
+    image: mcr.microsoft.com/playwright:v1.66.1-noble
+    user: '1000:1000'
+    working_dir: /app
+    volumes:
+      - .:/app
+    environment:
+      HOME: /tmp
+      E2E_BASE_URL: https://e2e.social.local
+    ipc: host
+    networks:
+      - backend
+
 networks:
   backend:
     name: social_local

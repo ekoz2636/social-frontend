@@ -28,4 +28,8 @@ api-check:
 	@cmp $(BACKEND_DIR)/docs/openapi.json openapi/api.json
 	@$(RUN) npm run api:check
 
-.PHONY: install dev check format test build api-sync api-check
+e2e:
+	@$(MAKE) --no-print-directory -C $(BACKEND_DIR) e2e-reset
+	@docker compose run --rm --no-deps playwright npx --no-install playwright test
+
+.PHONY: install dev check format test build api-sync api-check e2e
