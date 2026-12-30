@@ -25,7 +25,7 @@ test('shows the profile of another user', async () => {
 
   expect(screen.getByText('About Paul')).toBeDefined();
   expect(screen.queryByRole('link', { name: 'Edit profile' })).toBeNull();
-  expect(document.title).toBe('Paul Public | VK');
+  expect(document.title).toBe('Paul Public | Social');
 });
 
 test('does not show hidden fields', async () => {
@@ -47,7 +47,7 @@ test('shows a deleted profile without the button to restore it', async () => {
 
   expect(screen.queryByRole('button', { name: 'Restore account' })).toBeNull();
   expect(screen.queryByText('Paul Public')).toBeNull();
-  expect(document.title).toBe('(Deleted account) | VK');
+  expect(document.title).toBe('(Deleted account) | Social');
 });
 
 test('restores the own profile', async () => {

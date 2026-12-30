@@ -1,7 +1,7 @@
 export function AboutPage() {
   return (
     <>
-      <title>VK</title>
+      <title>Social</title>
       <h3>static about page</h3>
       <div>
         Lorem ipsum dolor sit amet, consectetur adipisicing elit. Adipisci culpa cupiditate

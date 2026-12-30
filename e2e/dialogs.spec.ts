@@ -31,7 +31,7 @@ test('5. list of dialogs', async ({ page }) => {
 
   await dialog.getByText('Last message of Number02').click();
   await expect(page).toHaveURL(/\/dialogs\/\d+$/);
-  await expect(page).toHaveTitle('Messages from Partner Number02 | VK');
+  await expect(page).toHaveTitle('Messages from Partner Number02 | Social');
 });
 
 test('6a. older messages are loaded without a jump', async ({ page }) => {

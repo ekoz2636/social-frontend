@@ -58,7 +58,7 @@ test('2. addresses and redirects', async ({ page }) => {
 
   await page.goto('/unknown');
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
-  await expect(page).toHaveTitle('Page not found | VK');
+  await expect(page).toHaveTitle('Page not found | Social');
 });
 
 test('8. protection of the API', async ({ page, request }) => {

@@ -41,14 +41,14 @@ test('shows a guest the header without menus', async () => {
 });
 
 test.each([
-  ['/dialogs', 'Your messages | VK'],
-  ['/profile', 'Anna Sender | VK'],
-  ['/profile/edit', 'Edit account | VK'],
-  ['/profile/settings', 'Settings | VK'],
-  ['/about', 'VK'],
-  ['/unknown', 'Page not found | VK'],
-  ['/profile/abc', 'Page not found | VK'],
-  ['/dialogs/12x', 'Page not found | VK'],
+  ['/dialogs', 'Your messages | Social'],
+  ['/profile', 'Anna Sender | Social'],
+  ['/profile/edit', 'Edit account | Social'],
+  ['/profile/settings', 'Settings | Social'],
+  ['/about', 'Social'],
+  ['/unknown', 'Page not found | Social'],
+  ['/profile/abc', 'Page not found | Social'],
+  ['/dialogs/12x', 'Page not found | Social'],
 ])('sets the title of %s', async (path, title) => {
   mockApi({ 'GET /me': ok(makeUser()), 'GET /dialogs/chunk': ok([]) });
 

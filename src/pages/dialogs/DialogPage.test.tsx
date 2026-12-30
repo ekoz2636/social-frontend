@@ -82,7 +82,7 @@ test('shows the messages from old to new with their authors', async () => {
   expect(within(item('Message 3')).getAllByRole('link')[0]?.getAttribute('href')).toBe(
     '/profile/7',
   );
-  expect(document.title).toBe('Messages from Paul Public | VK');
+  expect(document.title).toBe('Messages from Paul Public | Social');
   expect(window.scrollTo).toHaveBeenCalled();
 });
 

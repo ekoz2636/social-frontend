@@ -15,7 +15,7 @@ test('3a. profiles of other users', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Paul Public' })).toBeVisible();
   await expect(page.getByText('06 May 1990')).toBeVisible();
   await expect(page.getByText('About Paul')).toBeVisible();
-  await expect(page).toHaveTitle('Paul Public | VK');
+  await expect(page).toHaveTitle('Paul Public | Social');
 
   for (const [id, name] of [
     [profileIds.private, 'Peter Private'],
