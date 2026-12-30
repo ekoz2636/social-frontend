@@ -73,5 +73,5 @@ test('8. protection of the API', async ({ page, request }) => {
 
   // the first dialog of another user
   await page.goto(`/dialogs/${dialogIds.cleaner}`);
-  await expect(page.getByRole('heading', { name: 'Access denied' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
 });

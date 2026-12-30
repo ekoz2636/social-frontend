@@ -46,10 +46,15 @@
                                     "properties": {
                                         "data": {
                                             "$ref": "#/components/schemas/User"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
                                         }
                                     },
                                     "required": [
-                                        "data"
+                                        "data",
+                                        "status"
                                     ]
                                 }
                             }
@@ -106,10 +111,15 @@
                                     "properties": {
                                         "data": {
                                             "$ref": "#/components/schemas/User"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
                                         }
                                     },
                                     "required": [
-                                        "data"
+                                        "data",
+                                        "status"
                                     ]
                                 }
                             }
@@ -172,10 +182,15 @@
                                     "properties": {
                                         "data": {
                                             "$ref": "#/components/schemas/User"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
                                         }
                                     },
                                     "required": [
-                                        "data"
+                                        "data",
+                                        "status"
                                     ]
                                 }
                             }
@@ -261,29 +276,15 @@
                                     "properties": {
                                         "data": {
                                             "$ref": "#/components/schemas/DialogDetails"
-                                        }
-                                    },
-                                    "required": [
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Access denied",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "message": {
+                                        },
+                                        "status": {
                                             "type": "string",
-                                            "description": "Error overview."
+                                            "const": "success"
                                         }
                                     },
                                     "required": [
-                                        "message"
+                                        "data",
+                                        "status"
                                     ]
                                 }
                             }
@@ -309,15 +310,7 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "id": {
-                                        "type": "integer"
-                                    }
-                                },
-                                "required": [
-                                    "id"
-                                ]
+                                "$ref": "#/components/schemas/DialogIdRequest"
                             }
                         }
                     }
@@ -332,36 +325,28 @@
                                     "properties": {
                                         "data": {
                                             "$ref": "#/components/schemas/EmptyResource"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
                                         }
                                     },
                                     "required": [
-                                        "data"
+                                        "data",
+                                        "status"
                                     ]
                                 }
                             }
                         }
                     },
-                    "403": {
-                        "description": "Access denied",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "message": {
-                                            "type": "string",
-                                            "description": "Error overview."
-                                        }
-                                    },
-                                    "required": [
-                                        "message"
-                                    ]
-                                }
-                            }
-                        }
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
                     }
                 }
             }
@@ -377,15 +362,7 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "type": "object",
-                                "properties": {
-                                    "id": {
-                                        "type": "integer"
-                                    }
-                                },
-                                "required": [
-                                    "id"
-                                ]
+                                "$ref": "#/components/schemas/DialogIdRequest"
                             }
                         }
                     }
@@ -400,36 +377,28 @@
                                     "properties": {
                                         "data": {
                                             "$ref": "#/components/schemas/EmptyResource"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
                                         }
                                     },
                                     "required": [
-                                        "data"
+                                        "data",
+                                        "status"
                                     ]
                                 }
                             }
                         }
                     },
-                    "403": {
-                        "description": "Access denied",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "message": {
-                                            "type": "string",
-                                            "description": "Error overview."
-                                        }
-                                    },
-                                    "required": [
-                                        "message"
-                                    ]
-                                }
-                            }
-                        }
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
                     }
                 }
             }
@@ -460,8 +429,11 @@
                     {
                         "name": "offset",
                         "in": "query",
+                        "description": "Elasticsearch gives only the first 10000 results, the last page of 20 starts at 9980",
                         "schema": {
-                            "type": "integer"
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9980
                         }
                     }
                 ],
@@ -610,14 +582,41 @@
                                     "properties": {
                                         "data": {
                                             "$ref": "#/components/schemas/EmptyResource"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
                                         }
                                     },
                                     "required": [
-                                        "data"
+                                        "data",
+                                        "status"
                                     ]
                                 }
                             }
                         }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFoundHttpException"
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
@@ -654,10 +653,15 @@
                                     "properties": {
                                         "data": {
                                             "$ref": "#/components/schemas/Message"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
                                         }
                                     },
                                     "required": [
-                                        "data"
+                                        "data",
+                                        "status"
                                     ]
                                 }
                             }
@@ -691,10 +695,15 @@
                                     "properties": {
                                         "data": {
                                             "$ref": "#/components/schemas/User"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
                                         }
                                     },
                                     "required": [
-                                        "data"
+                                        "data",
+                                        "status"
                                     ]
                                 }
                             }
@@ -767,10 +776,15 @@
                                     "properties": {
                                         "data": {
                                             "$ref": "#/components/schemas/User"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
                                         }
                                     },
                                     "required": [
-                                        "data"
+                                        "data",
+                                        "status"
                                     ]
                                 }
                             }
@@ -808,10 +822,15 @@
                                     "properties": {
                                         "data": {
                                             "$ref": "#/components/schemas/User"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
                                         }
                                     },
                                     "required": [
-                                        "data"
+                                        "data",
+                                        "status"
                                     ]
                                 }
                             }
@@ -852,10 +871,15 @@
                                     "properties": {
                                         "data": {
                                             "$ref": "#/components/schemas/User"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
                                         }
                                     },
                                     "required": [
-                                        "data"
+                                        "data",
+                                        "status"
                                     ]
                                 }
                             }
@@ -896,10 +920,15 @@
                                     "properties": {
                                         "data": {
                                             "$ref": "#/components/schemas/User"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
                                         }
                                     },
                                     "required": [
-                                        "data"
+                                        "data",
+                                        "status"
                                     ]
                                 }
                             }
@@ -933,7 +962,8 @@
                 },
                 "required": [
                     "password",
-                    "new_password"
+                    "new_password",
+                    "new_password_confirmation"
                 ],
                 "title": "ChangePasswordRequest"
             },
@@ -1016,6 +1046,18 @@
                     "channel"
                 ],
                 "title": "DialogDetails"
+            },
+            "DialogIdRequest": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "id"
+                ],
+                "title": "DialogIdRequest"
             },
             "EditSaveRequest": {
                 "type": "object",
@@ -1397,6 +1439,25 @@
                 }
             },
             "ModelNotFoundException": {
+                "description": "Not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": {
+                                    "type": "string",
+                                    "description": "Error overview."
+                                }
+                            },
+                            "required": [
+                                "message"
+                            ]
+                        }
+                    }
+                }
+            },
+            "NotFoundHttpException": {
                 "description": "Not found",
                 "content": {
                     "application/json": {

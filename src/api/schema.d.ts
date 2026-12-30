@@ -334,7 +334,7 @@ export interface components {
         ChangePasswordRequest: {
             password: string;
             new_password: string;
-            new_password_confirmation?: string;
+            new_password_confirmation: string;
         };
         /** DeleteRequest */
         DeleteRequest: {
@@ -356,6 +356,10 @@ export interface components {
             partner: components["schemas"]["Partner"];
             /** @description Private broadcast channel without the "private-" prefix, null until the first message is sent */
             channel: string | null;
+        };
+        /** DialogIdRequest */
+        DialogIdRequest: {
+            id: number;
         };
         /** EditSaveRequest */
         EditSaveRequest: {
@@ -486,6 +490,18 @@ export interface components {
                 };
             };
         };
+        /** @description Not found */
+        NotFoundHttpException: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": {
+                    /** @description Error overview. */
+                    message: string;
+                };
+            };
+        };
     };
     parameters: never;
     requestBodies: never;
@@ -515,6 +531,8 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["User"];
+                        /** @constant */
+                        status: "success";
                     };
                 };
             };
@@ -554,6 +572,8 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["User"];
+                        /** @constant */
+                        status: "success";
                     };
                 };
             };
@@ -608,6 +628,8 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["User"];
+                        /** @constant */
+                        status: "success";
                     };
                 };
             };
@@ -659,22 +681,12 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["DialogDetails"];
+                        /** @constant */
+                        status: "success";
                     };
                 };
             };
             401: components["responses"]["AuthenticationException"];
-            /** @description Access denied */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        /** @description Error overview. */
-                        message: string;
-                    };
-                };
-            };
             404: components["responses"]["ModelNotFoundException"];
         };
     };
@@ -687,9 +699,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": {
-                    id: number;
-                };
+                "application/json": components["schemas"]["DialogIdRequest"];
             };
         };
         responses: {
@@ -701,22 +711,14 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["EmptyResource"];
+                        /** @constant */
+                        status: "success";
                     };
                 };
             };
             401: components["responses"]["AuthenticationException"];
-            /** @description Access denied */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        /** @description Error overview. */
-                        message: string;
-                    };
-                };
-            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
         };
     };
     "dialogs.restore": {
@@ -728,9 +730,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": {
-                    id: number;
-                };
+                "application/json": components["schemas"]["DialogIdRequest"];
             };
         };
         responses: {
@@ -742,22 +742,14 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["EmptyResource"];
+                        /** @constant */
+                        status: "success";
                     };
                 };
             };
             401: components["responses"]["AuthenticationException"];
-            /** @description Access denied */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        /** @description Error overview. */
-                        message: string;
-                    };
-                };
-            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
         };
     };
     "messages.search": {
@@ -765,6 +757,7 @@ export interface operations {
             query: {
                 dialogId: number;
                 text: string;
+                /** @description Elasticsearch gives only the first 10000 results, the last page of 20 starts at 9980 */
                 offset?: number;
             };
             header?: never;
@@ -846,10 +839,25 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["EmptyResource"];
+                        /** @constant */
+                        status: "success";
+                    };
+                };
+            };
+            /** @description Bad request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
                     };
                 };
             };
             401: components["responses"]["AuthenticationException"];
+            404: components["responses"]["NotFoundHttpException"];
             422: components["responses"]["ValidationException"];
         };
     };
@@ -874,6 +882,8 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["Message"];
+                        /** @constant */
+                        status: "success";
                     };
                 };
             };
@@ -899,6 +909,8 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["User"];
+                        /** @constant */
+                        status: "success";
                     };
                 };
             };
@@ -948,6 +960,8 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["User"];
+                        /** @constant */
+                        status: "success";
                     };
                 };
             };
@@ -975,6 +989,8 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["User"];
+                        /** @constant */
+                        status: "success";
                     };
                 };
             };
@@ -1003,6 +1019,8 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["User"];
+                        /** @constant */
+                        status: "success";
                     };
                 };
             };
@@ -1031,6 +1049,8 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["User"];
+                        /** @constant */
+                        status: "success";
                     };
                 };
             };
